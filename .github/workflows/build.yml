@@ -232,11 +232,20 @@ jobs:
           conan profile detect -f
         shell: bash
 
-      - name: Install assemblers (Windows)
+      - name: Install yasm (Windows)
         if: startsWith(matrix.os, 'windows')
         shell: pwsh
         run: |
-          choco install yasm nasm --no-progress -y
+          $dir = Join-Path $env:RUNNER_TEMP 'yasm-bin'
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+
+          C:\msys64\usr\bin\bash.exe -lc "pacman -Sy --noconfirm --needed yasm"
+
+          Copy-Item 'C:\msys64\usr\bin\yasm.exe'    (Join-Path $dir 'yasm.exe')    -Force
+          Copy-Item 'C:\msys64\usr\bin\msys-2.0.dll' (Join-Path $dir 'msys-2.0.dll') -Force
+
+          & (Join-Path $dir 'yasm.exe') --version
+          $dir | Out-File -FilePath $env:GITHUB_PATH -Append
 
       - name: Install dependencies (Windows)
         if: startsWith(matrix.os, 'windows')
