@@ -232,6 +232,12 @@ jobs:
           conan profile detect -f
         shell: bash
 
+      - name: Install assemblers (Windows)
+        if: startsWith(matrix.os, 'windows')
+        shell: pwsh
+        run: |
+          choco install yasm nasm --no-progress -y
+
       - name: Install dependencies (Windows)
         if: startsWith(matrix.os, 'windows')
         run: |
