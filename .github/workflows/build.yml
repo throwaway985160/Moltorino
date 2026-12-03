@@ -237,6 +237,7 @@ jobs:
         run: |
           mkdir build
           cd build
+          conan export ../.CI/conan/libwebm
           conan install .. \
               -s build_type=RelWithDebInfo \
               -c tools.cmake.cmaketoolchain:generator="Ninja" \
