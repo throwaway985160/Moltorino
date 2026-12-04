@@ -249,6 +249,7 @@ jobs:
               -s build_type=RelWithDebInfo \
               -c tools.cmake.cmaketoolchain:generator="Ninja" \
               -c tools.microsoft.bash:path=C:/msys64/usr/bin/bash.exe \
+              -c tools.microsoft.bash:subsystem=msys2 \
               -b missing \
               -c tools.build:jobs=4 \
               --output-folder=. \
